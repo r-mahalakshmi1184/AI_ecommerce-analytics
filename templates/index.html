@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ecommerce Analytics</title>
+
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial;}
+body{margin:0;background:#f3f4f6;}
+
+.container{display:flex;height:100vh}
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    color:white;
+    padding:20px;
+    transition:0.3s;
+    overflow-y:auto;
+}
+.sidebar.hidden{width:0;padding:0;overflow:hidden}
+
+.sidebar h3{margin-top:0;border-bottom:1px solid #374151;padding-bottom:10px}
+
+.history-item{
+    background:#1f2937;
+    padding:10px;
+    margin-bottom:8px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+.history-item:hover{background:#374151}
+
+.main{flex:1;padding:30px;overflow-y:auto}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    margin-bottom:20px;
+}
+.toggle-btn{
+    background:#111827;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:15px;
+}
+.title{font-size:26px;font-weight:bold}
+
+.search-box{display:flex;margin-bottom:20px}
+.search-box input{
+    flex:1;
+    padding:14px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+.search-box button{
+    margin-left:10px;
+    padding:14px 20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}
+th{background:#2563eb;color:white;padding:10px}
+td{padding:10px;border-bottom:1px solid #eee;text-align:center}
+tr:hover{background:#f9fafb}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar" id="sidebar">
+        <h3>Search History</h3>
+        {% for h in history %}
+            <div class="history-item" onclick="runHistory('{{h}}')">{{ h }}</div>
+
+        {% endfor %}
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+            <div class="title">Ecommerce Analytics</div>
+        </div>
+
+        <form method="POST" class="search-box">
+            <input type="text" id="question" name="question" placeholder=" " required>
+            <button>Search</button>
+        </form>
+
+        {% if results %}
+            {% if results[0].get("result") %}
+                <div class="card">
+                    Result: {{ results[0]["result"] }}
+                </div>
+            {% endif %}
+
+            <table>
+                <tr>
+                    {% for k in results[0].keys() %}
+                        <th>{{ k }}</th>
+                    {% endfor %}
+                </tr>
+
+                {% for row in results %}
+                <tr>
+                    {% for v in row.values() %}
+                        <td>{{ v }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("hidden")
+}
+
+function runHistory(text){
+    document.getElementById("question").value = text
+    document.querySelector("form").submit()
+}
+
+
+</script>
+
+</body>
+</html>

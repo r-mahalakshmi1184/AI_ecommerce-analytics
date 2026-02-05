@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: date-model
+Version: 1.1.7
+Summary: Universal Date Parsing Engine
+Requires-Python: >=3.8

@@ -1,0 +1,5 @@
+[project]
+name = "date-model"
+version = "1.1.7"
+description = "Universal Date Parsing Engine"
+requires-python = ">=3.8"
