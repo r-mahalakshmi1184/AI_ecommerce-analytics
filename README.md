@@ -15,22 +15,22 @@ Uses Ollama (Mistral LLM) to generate SQLite SELECT queries from user questions
 Smart Date Normalization
 
 # Supports terms like:
-yesterday
-last week
-last N weeks
-formats like 12-01-25, Jan 2nd 2025
-Automatic Transaction Type Detection
+yesterday,
+last week,
+last N weeks,
+formats like 12-01-25, Jan 2nd 2025,
+Automatic Transaction Type Detection,
 Identifies sale or purchase from the question and injects filters automatically
 Condition Injection
 
 # Detects conditions like:
 
-item ID (itm123)
-quantity greater than N
-amount greater than N
-Query Caching
-Avoids repeated AI calls for the same question using an SQL cache
-Search History Tracking
+item ID (itm123),
+quantity greater than N,
+amount greater than N,
+Query Caching,
+Avoids repeated AI calls for the same question using an SQL cache,
+Search History Tracking,
 Stores recent queries (up to 20) for quick reuse
 Secure SQL Execution
 Executes only read-only SELECT queries on SQLite
@@ -57,11 +57,11 @@ amount	Transaction amount
 
 # Example Queries
 
-“Show sales from last week”
-“Items purchased yesterday”
-“Transactions with amount greater than 1000”
-“itm102 sales in January 2025”
-“Last 2 weeks purchase quantity above 5”
+“Show sales from last week”,
+“Items purchased yesterday”,
+“Transactions with amount greater than 1000”,
+“itm102 sales in January 2025”,
+“Last 2 weeks purchase quantity above 5”.
 
 # Use Case
 
