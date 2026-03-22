@@ -45,15 +45,15 @@ Frontend: HTML (Jinja2 templates)
 
 # Database Schema
 
-Table: transactions
-Column	Description
-transaction_id	Unique transaction ID
-item_id	Product identifier
-customer_name	Customer name
-transaction_type	sale / purchase
-date	Transaction date
-quantity	Quantity
-amount	Transaction amount
+Table: transactions,
+Column	Description,
+Unique transaction ID,
+item_id,
+Customer name,
+transaction_type	sale / purchase,
+Transaction date,
+Quantity,
+Transaction amount.
 
 # Example Queries
 
@@ -67,10 +67,9 @@ amount	Transaction amount
 
 This project demonstrates how AI can bridge the gap between business users and databases by enabling conversational analytics without requiring SQL knowledge.
 It is suitable for:
-E-commerce analytics dashboards
-AI data assistants
-Business intelligence tools
-Academic / final-year AI projects
+E-commerce analytics dashboards.
+AI data assistants,
+Business intelligence tools.
 
 # Future Enhancements
 
